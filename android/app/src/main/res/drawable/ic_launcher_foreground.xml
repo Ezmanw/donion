@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A skink: one flowing S-curve body, round head, tiny eye -->
+    <path
+        android:pathData="M74,36 C60,26 38,32 42,50 C46,66 70,60 68,76 C66,88 46,90 34,80"
+        android:strokeColor="#E5DEFF" android:strokeWidth="9" android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path android:pathData="M74,36 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" android:fillColor="#E5DEFF" />
+    <path android:pathData="M76,34 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" android:fillColor="#453B8F" />
+</vector>

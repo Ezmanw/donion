@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Skink - Material 3 Expressive styling for Firefox (Gecko) desktop
+   Layout is untouched: tab strip on top, nav bar below, normal toolbars and
+   sidebar positions. Only colour, shape, state layers and motion change.
+   Written against Firefox 130+. Prefer overriding Firefox's own custom
+   properties (stable) over deep selectors (they drift between releases).
+   ========================================================================== */
+
+/* ---- 1. Palette (M3 tonal roles) --------------------------------------- */
+:root {
+  --sk-background: #1D1B24;
+  --sk-surface-container: #292730;
+  --sk-surface-container-high: #34313B;
+  --sk-on-surface: #E6E1EC;
+  --sk-on-surface-variant: #CAC4D0;
+  --sk-primary: #C9BFFF;
+  --sk-on-primary: #2E2275;
+  --sk-primary-container: #453B8F;
+  --sk-on-primary-container: #E5DEFF;
+  --sk-outline: #948F99;
+
+  /* Motion tokens (M3 Expressive: springy and a little overshoot) */
+  --sk-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sk-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --sk-fast: 350ms;
+  --sk-slow: 500ms;
+
+  /* State layers */
+  --sk-hover: color-mix(in srgb, var(--sk-on-surface) 8%, transparent);
+  --sk-press: color-mix(in srgb, var(--sk-on-surface) 12%, transparent);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --sk-background: #FEF7FF;
+    --sk-surface-container: #F3EDF7;
+    --sk-surface-container-high: #ECE6F0;
+    --sk-on-surface: #1D1B20;
+    --sk-on-surface-variant: #49454F;
+    --sk-primary: #5B4BB7;
+    --sk-on-primary: #FFFFFF;
+    --sk-primary-container: #E5DEFF;
+    --sk-on-primary-container: #170065;
+    --sk-outline: #79747E;
+  }
+}
+
+/* ---- 2. Feed Firefox's own theme variables ----------------------------- */
+:root {
+  --toolbar-bgcolor: var(--sk-background) !important;
+  --toolbar-color: var(--sk-on-surface) !important;
+  --toolbar-field-background-color: var(--sk-surface-container-high) !important;
+  --toolbar-field-color: var(--sk-on-surface) !important;
+  --toolbar-field-focus-background-color: var(--sk-surface-container-high) !important;
+  --toolbar-field-focus-color: var(--sk-on-surface) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: var(--sk-primary) !important;
+  --lwt-accent-color: var(--sk-surface-container) !important;
+  --lwt-text-color: var(--sk-on-surface) !important;
+  --tab-selected-bgcolor: var(--sk-primary-container) !important;
+  --tab-selected-textcolor: var(--sk-on-primary-container) !important;
+  --tab-border-radius: 16px !important;
+  --toolbarbutton-border-radius: 999px !important;
+  --toolbarbutton-hover-background: var(--sk-hover) !important;
+  --toolbarbutton-active-background: var(--sk-press) !important;
+  --toolbarbutton-icon-fill: var(--sk-on-surface-variant) !important;
+  --arrowpanel-background: var(--sk-surface-container) !important;
+  --arrowpanel-color: var(--sk-on-surface) !important;
+  --arrowpanel-border-color: transparent !important;
+  --arrowpanel-border-radius: 24px !important;
+  --panel-background: var(--sk-surface-container) !important;
+  --panel-color: var(--sk-on-surface) !important;
+  --panel-border-color: transparent !important;
+  --panel-border-radius: 20px !important;
+  --panel-item-hover-bgcolor: var(--sk-hover) !important;
+  --panel-item-active-bgcolor: var(--sk-press) !important;
+  --urlbarView-hover-background: var(--sk-hover) !important;
+  --urlbarView-highlight-background: var(--sk-primary-container) !important;
+  --urlbarView-highlight-color: var(--sk-on-primary-container) !important;
+  --focus-outline-color: var(--sk-primary) !important;
+}
+
+/* ---- 3. Surfaces (same positions as stock Firefox) --------------------- */
+#navigator-toolbox {
+  background-color: var(--sk-surface-container) !important;
+  border-bottom: none !important;
+}
+#TabsToolbar {
+  background-color: var(--sk-surface-container) !important;
+}
+#nav-bar {
+  background-color: var(--sk-background) !important;
+  box-shadow: none !important;
+  border-top: none !important;
+}
+#PersonalToolbar {
+  background-color: var(--sk-background) !important;
+}
+#sidebar-box,
+#sidebar-header {
+  background-color: var(--sk-surface-container) !important;
+  color: var(--sk-on-surface) !important;
+}
+
+/* ---- 4. Tabs ------------------------------------------------------------ */
+.tab-background {
+  border-radius: 16px !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.tab-label {
+  color: var(--sk-on-surface-variant) !important;
+}
+.tabbrowser-tab:hover:not([selected], [multiselected]) > .tab-stack > .tab-background {
+  background-color: var(--sk-hover) !important;
+}
+.tabbrowser-tab > .tab-stack > .tab-background:is([selected], [multiselected]),
+.tabbrowser-tab[selected] > .tab-stack > .tab-background {
+  background-color: var(--sk-primary-container) !important;
+  border-radius: 12px !important; /* selected tab "morphs" to a tighter shape */
+}
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab[multiselected] .tab-label {
+  color: var(--sk-on-primary-container) !important;
+  font-weight: 600;
+}
+.tab-close-button {
+  border-radius: 50% !important;
+}
+.tab-close-button:hover {
+  background-color: var(--sk-press) !important;
+}
+.tab-icon-overlay,
+.tab-icon-image {
+  border-radius: 6px;
+}
+.tabs-newtab-button,
+#tabs-newtab-button,
+#new-tab-button {
+  border-radius: 999px !important;
+}
+
+/* ---- 5. Address bar ----------------------------------------------------- */
+#urlbar-background {
+  border-radius: 999px !important;
+  background-color: var(--sk-surface-container-high) !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+#urlbar[focused] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+  border-color: var(--sk-primary) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sk-primary) 24%, transparent) !important;
+}
+/* When the result list drops down, a pill would look wrong: use a card shape */
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+  border-radius: 28px !important;
+  background-color: var(--sk-surface-container) !important;
+}
+#urlbar-input {
+  color: var(--sk-on-surface) !important;
+}
+.urlbarView-row[selected],
+.urlbarView-row:hover {
+  border-radius: 16px !important;
+}
+.urlbar-page-action,
+#urlbar-go-button,
+#identity-box .identity-box-button,
+#tracking-protection-icon-container {
+  border-radius: 999px !important;
+}
+
+/* ---- 6. Toolbar buttons -------------------------------------------------- */
+toolbarbutton.bookmark-item {
+  border-radius: 999px !important;
+}
+toolbarbutton.bookmark-item:hover {
+  background-color: var(--sk-hover) !important;
+}
+#nav-bar .toolbarbutton-1[open] > .toolbarbutton-icon,
+#nav-bar .toolbarbutton-1[checked] > .toolbarbutton-icon {
+  background-color: var(--sk-primary-container) !important;
+  fill: var(--sk-on-primary-container) !important;
+}
+
+/* ---- 7. Menus and popups ------------------------------------------------ */
+menupopup::part(content),
+.panel-arrowcontent {
+  border-radius: 20px !important;
+  background-color: var(--sk-surface-container) !important;
+  color: var(--sk-on-surface) !important;
+  border: none !important;
+}
+menupopup::part(content) {
+  padding: 8px !important;
+}
+:is(menuitem, menu)[_moz-menuactive="true"] {
+  background-color: var(--sk-hover) !important;
+  color: var(--sk-on-surface) !important;
+  border-radius: 12px !important;
+}
+menuseparator {
+  border-color: color-mix(in srgb, var(--sk-outline) 40%, transparent) !important;
+}
+
+/* ---- 8. Motion (disabled entirely under reduced-motion) ----------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .tab-background {
+    transition: background-color var(--sk-fast) var(--sk-emphasized),
+                border-radius var(--sk-slow) var(--sk-spring);
+  }
+  .tab-label {
+    transition: color var(--sk-fast) var(--sk-emphasized);
+  }
+  /* new tab: scale + fade in as Firefox sets [fadein] */
+  @keyframes sk-tab-in {
+    from { opacity: 0; transform: scale(0.82); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .tabbrowser-tab[fadein]:not([pinned]) > .tab-stack {
+    animation: sk-tab-in var(--sk-slow) var(--sk-spring) both;
+  }
+  /* hover lift */
+  .tabbrowser-tab > .tab-stack {
+    transition: transform var(--sk-fast) var(--sk-spring);
+  }
+  .tabbrowser-tab:hover:not([selected]) > .tab-stack {
+    transform: translateY(-1px);
+  }
+
+  /* urlbar focus ring grows with a spring */
+  #urlbar-background {
+    transition: border-color var(--sk-fast) var(--sk-emphasized),
+                box-shadow var(--sk-slow) var(--sk-spring),
+                border-radius var(--sk-slow) var(--sk-spring),
+                background-color var(--sk-fast) var(--sk-emphasized);
+  }
+
+  /* buttons: press squish with spring back */
+  .toolbarbutton-icon {
+    transition: transform var(--sk-fast) var(--sk-spring),
+                background-color var(--sk-fast) var(--sk-emphasized);
+  }
+  toolbarbutton:not([disabled]):active > .toolbarbutton-icon {
+    transform: scale(0.9);
+  }
+  #tabs-newtab-button:hover > .toolbarbutton-icon,
+  #new-tab-button:hover > .toolbarbutton-icon {
+    transform: rotate(90deg);
+  }
+
+  /* popups: fade + scale in from the top */
+  @keyframes sk-pop {
+    from { opacity: 0; transform: scale(0.94) translateY(-6px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .panel-arrowcontent,
+  menupopup::part(content) {
+    animation: sk-pop var(--sk-fast) var(--sk-spring) both;
+    transform-origin: top center;
+  }
+  :is(menuitem, menu) {
+    transition: background-color 150ms var(--sk-emphasized);
+  }
+}

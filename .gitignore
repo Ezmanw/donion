@@ -1,0 +1,8 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+__pycache__/
+.pytest_cache/
+skink-import.json

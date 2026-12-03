@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Skink - content-area styling: about:home / about:newtab, scrollbars,
+   about:preferences. Same M3 Expressive palette as userChrome.css.
+   ========================================================================== */
+
+@-moz-document url("about:home"), url("about:newtab"), url("about:blank") {
+  :root {
+    --sk-bg: #1D1B24;
+    --sk-grad-top: #4F3FA0;
+    --sk-card: #34313B;
+    --sk-on: #E6E1EC;
+    --sk-primary: #C9BFFF;
+    --sk-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --newtab-background-color: var(--sk-bg) !important;
+    --newtab-background-color-secondary: var(--sk-card) !important;
+    --newtab-text-primary-color: var(--sk-on) !important;
+    --newtab-primary-action-background: var(--sk-primary) !important;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --sk-bg: #FEF7FF;
+      --sk-grad-top: #D9CFFF;
+      --sk-card: #ECE6F0;
+      --sk-on: #1D1B20;
+      --sk-primary: #5B4BB7;
+    }
+  }
+
+  body {
+    background: linear-gradient(180deg, var(--sk-grad-top) 0%, var(--sk-bg) 70%) fixed !important;
+    color: var(--sk-on) !important;
+  }
+
+  /* big pill search box */
+  .search-wrapper .search-handoff-button,
+  .search-wrapper input {
+    border-radius: 999px !important;
+    background-color: var(--sk-card) !important;
+    border: 2px solid transparent !important;
+    box-shadow: none !important;
+    padding-inline: 24px !important;
+  }
+  .search-wrapper .search-handoff-button:hover,
+  .search-wrapper input:focus {
+    border-color: var(--sk-primary) !important;
+  }
+
+  /* shortcut tiles as tonal rounded cards */
+  .top-site-outer .tile {
+    border-radius: 28px !important;
+    background-color: var(--sk-card) !important;
+    box-shadow: none !important;
+  }
+  .top-site-outer .tile .icon-wrapper {
+    border-radius: 20px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sk-fade-up {
+      from { opacity: 0; transform: translateY(18px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .search-wrapper {
+      animation: sk-fade-up 600ms var(--sk-spring) both;
+    }
+    .top-site-outer {
+      animation: sk-fade-up 600ms var(--sk-spring) both;
+    }
+    .top-site-outer:nth-child(1) { animation-delay: 60ms; }
+    .top-site-outer:nth-child(2) { animation-delay: 110ms; }
+    .top-site-outer:nth-child(3) { animation-delay: 160ms; }
+    .top-site-outer:nth-child(4) { animation-delay: 210ms; }
+    .top-site-outer:nth-child(5) { animation-delay: 260ms; }
+    .top-site-outer:nth-child(6) { animation-delay: 310ms; }
+    .top-site-outer:nth-child(7) { animation-delay: 360ms; }
+    .top-site-outer:nth-child(8) { animation-delay: 410ms; }
+    .top-site-outer .tile {
+      transition: transform 350ms var(--sk-spring);
+    }
+    .top-site-outer:hover .tile {
+      transform: translateY(-4px) scale(1.04);
+    }
+    .search-wrapper .search-handoff-button {
+      transition: border-color 250ms ease, transform 350ms var(--sk-spring);
+    }
+    .search-wrapper .search-handoff-button:hover {
+      transform: scale(1.015);
+    }
+  }
+}
+
+/* about: pages share scrollbar colours */
+@-moz-document url-prefix("about:") {
+  :root {
+    scrollbar-color: #948F99 transparent;
+  }
+}
+
+/* about:preferences: rounded group boxes */
+@-moz-document url-prefix("about:preferences") {
+  groupbox,
+  .setting-group,
+  .info-box-container {
+    border-radius: 16px !important;
+  }
+}
