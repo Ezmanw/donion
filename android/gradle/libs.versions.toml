@@ -1,7 +1,9 @@
 [versions]
 agp = "8.13.0"
 kotlin = "2.2.20"
-composeBom = "2025.10.00"       # material3 1.4.x: MaterialExpressiveTheme, MotionScheme.expressive, wavy progress
+composeBom = "2025.10.00"
+# The BOM's material3 keeps the Expressive APIs internal; 1.5.0 has them public (MaterialExpressiveTheme, wavy progress, LoadingIndicator).
+material3 = "1.5.0"
 activityCompose = "1.11.0"
 lifecycle = "2.9.4"
 coreKtx = "1.17.0"
@@ -23,7 +25,7 @@ compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeB
 compose-ui = { module = "androidx.compose.ui:ui" }
 compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-animation = { module = "androidx.compose.animation:animation" }
-compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
 compose-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 geckoview = { module = "org.mozilla.geckoview:geckoview-omni", version.ref = "geckoview" }
