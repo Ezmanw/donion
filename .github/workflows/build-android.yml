@@ -4,6 +4,11 @@ on:
   push:
     paths: ["android/**"]
 jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/maven-metadata.xml | grep -o '<version>[^<]*' | sed 's/<version>//' | tail -25
   build:
     runs-on: ubuntu-latest
     steps:

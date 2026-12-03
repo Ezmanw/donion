@@ -75,7 +75,8 @@ fun BrowserScreen(vm: BrowserViewModel) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (tab.showStart) StartPage(vm) else GeckoViewHost(vm, tab)
 
-            AnimatedVisibility(
+            // Explicit package: inside Box we sit under a Column too, and the layout DSL markers hide ColumnScope.
+            androidx.compose.animation.AnimatedVisibility(
                 visible = tab.loading && !tab.showStart,
                 modifier = Modifier.align(Alignment.TopCenter),
                 enter = fadeIn(), exit = fadeOut(),
