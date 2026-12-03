@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "app.skink.browser"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "app.skink.browser"
